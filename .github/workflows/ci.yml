@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-and-validate:
+  test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -19,7 +19,13 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Validate Python Syntax
+      - name: Install dependencies
         run: |
-          python -m compileall -q .
-          echo "All Python source files passed compilation successfully!"
+          python -m pip install --upgrade pip
+          pip install pytest
+
+      - name: Validate Python Syntax
+        run: python -m compileall -q .
+
+      - name: Run unit tests
+        run: python -m pytest -q
